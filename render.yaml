@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: company-profile
+    env: node
+    plan: free
+    branch: main
+    buildCommand: npm install
+    startCommand: npm start
+    env:
+      - key: SESSION_SECRET
+        fromDatabase: false
+      - key: NODE_ENV
+        value: production

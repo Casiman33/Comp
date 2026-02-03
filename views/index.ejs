@@ -1,0 +1,30 @@
+<section class="hero">
+  <h2><%= settings.tagline %></h2>
+  <p><%= settings.description %></p>
+  <a class="btn" href="/about">Learn More</a>
+</section>
+
+<section>
+  <h3>Services</h3>
+  <div class="grid">
+    <% services.forEach(s => { %>
+      <article class="card">
+        <h4><%= s.title %></h4>
+        <p><%= s.description %></p>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<section>
+  <h3>Team</h3>
+  <div class="grid team-grid">
+    <% team.forEach(t => { %>
+      <div class="card">
+        <strong><%= t.name %></strong>
+        <div class="muted"><%= t.role %></div>
+        <p><%= t.bio %></p>
+      </div>
+    <% }) %>
+  </div>
+</section>

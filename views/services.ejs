@@ -1,0 +1,11 @@
+<section>
+  <h2>Our Services</h2>
+  <div class="grid">
+    <% services.forEach(s => { %>
+      <article class="card">
+        <h4><%= s.title %></h4>
+        <p><%= s.description %></p>
+      </article>
+    <% }) %>
+  </div>
+</section>

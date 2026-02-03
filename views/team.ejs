@@ -1,0 +1,12 @@
+<section>
+  <h2>Our Team</h2>
+  <div class="grid team-grid">
+    <% team.forEach(t => { %>
+      <div class="card">
+        <strong><%= t.name %></strong>
+        <div class="muted"><%= t.role %></div>
+        <p><%= t.bio %></p>
+      </div>
+    <% }) %>
+  </div>
+</section>

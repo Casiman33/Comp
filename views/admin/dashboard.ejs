@@ -1,0 +1,63 @@
+<section>
+  <h2>Admin Dashboard</h2>
+  <div class="admin-grid">
+    <div class="card">
+      <h4>Company Settings</h4>
+      <form method="post" action="/admin/settings">
+        <label>Company name<br><input name="company_name" value="<%= settings.company_name %>"></label>
+        <label>Tagline<br><input name="tagline" value="<%= settings.tagline %>"></label>
+        <label>Description<br><textarea name="description"><%= settings.description %></textarea></label>
+        <label>Primary color<br><input name="primary_color" value="<%= settings.primary_color %>"></label>
+        <label>Email<br><input name="email" value="<%= settings.email %>"></label>
+        <label>Phone<br><input name="phone" value="<%= settings.phone %>"></label>
+        <label>Address<br><input name="address" value="<%= settings.address %>"></label>
+        <button class="btn" type="submit">Save Settings</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h4>Services</h4>
+      <form method="post" action="/admin/services/new">
+        <label>Title<br><input name="title"></label>
+        <label>Description<br><input name="description"></label>
+        <button class="btn" type="submit">Add Service</button>
+      </form>
+      <ul>
+        <% services.forEach(s => { %>
+          <li><strong><%= s.title %></strong> — <form method="post" action="/admin/services/<%= s.id %>/delete" style="display:inline"><button>Delete</button></form></li>
+        <% }) %>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4>Team</h4>
+      <form method="post" action="/admin/team/new">
+        <label>Name<br><input name="name"></label>
+        <label>Role<br><input name="role"></label>
+        <label>Bio<br><input name="bio"></label>
+        <button class="btn" type="submit">Add Team</button>
+      </form>
+      <ul>
+        <% team.forEach(t => { %>
+          <li><strong><%= t.name %></strong> — <form method="post" action="/admin/team/<%= t.id %>/delete" style="display:inline"><button>Delete</button></form></li>
+        <% }) %>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4>Contacts</h4>
+      <% if (contacts.length === 0) { %>
+        <p>No messages yet.</p>
+      <% } else { %>
+        <ul>
+          <% contacts.forEach(c => { %>
+            <li><strong><%= c.name %></strong> (<%= c.email %>) — <small><%= c.created_at %></small><div><%= c.message %></div></li>
+          <% }) %>
+        </ul>
+      <% } %>
+    </div>
+
+  </div>
+
+  <p><a href="/admin/logout">Logout</a></p>
+</section>

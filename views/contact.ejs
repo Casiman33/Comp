@@ -1,0 +1,14 @@
+<section>
+  <h2>Contact Us</h2>
+  <% if (success === true) { %>
+    <div class="alert success">Terima kasih, pesan Anda telah disimpan.</div>
+  <% } else if (success === false) { %>
+    <div class="alert error">Terjadi kesalahan, coba lagi.</div>
+  <% } %>
+  <form method="post" action="/contact">
+    <label>Name<br><input type="text" name="name" required></label>
+    <label>Email<br><input type="email" name="email" required></label>
+    <label>Message<br><textarea name="message" rows="6" required></textarea></label>
+    <button class="btn" type="submit">Send</button>
+  </form>
+</section>
